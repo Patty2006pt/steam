@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Steam — Store UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Global Steam Header -->
+  <header class="global-header">
+    <div class="global-header-inner">
+      <div class="header-left">
+        <a href="#top" class="steam-logo" id="logo-home" aria-label="Steam Home">
+          <svg class="steam-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#c7d5e0" />
+            <circle cx="32" cy="32" r="27" fill="#171a21" />
+            <path d="M4.5 38.2L20.5 44.8C22.2 48.2 25.7 50.5 29.8 50.5C35.5 50.5 40.1 45.9 40.1 40.2C40.1 39.7 40.1 39.2 40 38.7L49.9 31.6C54.9 31.4 58.9 27.3 58.9 22.2C58.9 17 54.7 12.8 49.5 12.8C44.3 12.8 40.1 17 40.1 22.2V22.4L33.1 32.5C32 32.2 30.9 32 29.8 32C27.2 32 24.8 33.1 23.1 34.8L5.2 27.4C4.7 28.9 4.5 30.4 4.5 32C4.5 34.2 4.9 36.3 5.5 38.2H4.5Z" fill="#c7d5e0" />
+            <circle cx="49.5" cy="22.2" r="5.4" fill="#171a21" />
+            <circle cx="49.5" cy="22.2" r="3.4" fill="#c7d5e0" />
+            <circle cx="29.8" cy="40.2" r="6.2" fill="#171a21" />
+            <circle cx="29.8" cy="40.2" r="4" fill="#c7d5e0" />
+          </svg>
+          <span class="steam-logo-text">STEAM</span>
+        </a>
+
+        <nav class="global-nav" aria-label="Main Navigation">
+          <a href="#top" class="global-nav-link active">STORE</a>
+          <a href="#catalog-section" class="global-nav-link">COMMUNITY</a>
+          <a href="#specials-section" class="global-nav-link">DEALS</a>
+          <a href="#categories-section" class="global-nav-link">CATEGORIES</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button type="button" class="install-steam-btn" id="install-steam-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/>
+          </svg>
+          Install Steam
+        </button>
+
+        <div class="user-profile-pill" title="Steam Wallet Balance">
+          <div class="user-avatar">N</div>
+          <div class="user-meta">
+            <span class="user-name">napat_dev</span>
+            <span class="user-wallet" id="user-wallet">฿2,450.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Store Wrapper -->
+  <div class="store-page-bg" id="top">
+    <!-- Top Utility Bar (Wishlist & Cart) -->
+    <div class="store-top-actions">
+      <button type="button" class="top-action-btn wishlist-action-btn" id="open-wishlist-btn">
+        Wishlist (<span id="wishlist-count">0</span>)
+      </button>
+      <button type="button" class="top-action-btn cart-action-btn" id="open-cart-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12.9-1.64h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0020 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.87 5.48 16.5 7 16.5h12v-2H7.42c-.14 0-.25-.11-.26-.24z"/>
+        </svg>
+        Cart (<span id="cart-count">0</span>)
+      </button>
+    </div>
+
+    <!-- Store Sub-Navigation Bar -->
+    <nav class="store-subnav" aria-label="Store Navigation">
+      <div class="subnav-links">
+        <button type="button" class="subnav-link active" data-quick-filter="all">Your Store</button>
+        <button type="button" class="subnav-link" data-quick-filter="trending">New &amp; Noteworthy</button>
+        <button type="button" class="subnav-link" data-quick-filter="special">Specials</button>
+        <button type="button" class="subnav-link" data-quick-filter="topSeller">Top Sellers</button>
+        <button type="button" class="subnav-link" data-quick-filter="upcoming">Upcoming</button>
+      </div>
+
+      <div class="search-box-wrap">
+        <input
+          type="text"
+          id="store-search-input"
+          class="store-search-input"
+          placeholder="search"
+          autocomplete="off"
+          aria-label="Search Steam Store"
+        />
+        <button type="button" class="store-search-btn" id="store-search-btn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Search results"></div>
+      </div>
+    </nav>
+
+    <!-- Main Layout: Left Sidebar + Store Content -->
+    <div class="store-layout">
+      <!-- Left Sidebar -->
+      <aside class="store-sidebar" aria-label="Store Categories">
+        <div class="sidebar-promo-card">
+          <div class="promo-badge">STEAM GIFT CARDS</div>
+          <p class="promo-text">Give the Gift of Game</p>
+        </div>
+
+        <div class="sidebar-group">
+          <h3 class="sidebar-heading">BROWSE CATEGORIES</h3>
+          <ul class="sidebar-list">
+            <li><button type="button" class="sidebar-link" data-filter-tab="topSeller">Top Sellers</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-tab="trending">New Releases</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-tab="upcoming">Upcoming</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-tab="special">Specials</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-genre="Free to Play">Free to Play</button></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-group">
+          <h3 class="sidebar-heading">BROWSE BY GENRE</h3>
+          <ul class="sidebar-list">
+            <li><button type="button" class="sidebar-link active" data-filter-genre="All">All Genres</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-genre="Action">Action</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-genre="RPG">RPG</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-genre="Sci-Fi">Sci-Fi</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-genre="Strategy">Strategy</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-genre="Horror">Horror</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-genre="Indie">Indie</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-genre="Open World">Open World</button></li>
+            <li><button type="button" class="sidebar-link" data-filter-genre="Co-op">Co-op</button></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <main class="store-main">
+        <!-- Section 1: Featured & Recommended Hero Carousel -->
+        <section class="store-section" aria-label="Featured and Recommended">
+          <div class="section-header">
+            <h2 class="section-title">FEATURED &amp; RECOMMENDED</h2>
+          </div>
+
+          <div class="hero-carousel" id="hero-carousel">
+            <button type="button" class="carousel-arrow carousel-prev" id="hero-prev" aria-label="Previous Featured Game">
+              <svg width="22" height="36" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 4 4 20 18 36"></polyline>
+              </svg>
+            </button>
+
+            <div class="hero-stage" id="hero-stage">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <button type="button" class="carousel-arrow carousel-next" id="hero-next" aria-label="Next Featured Game">
+              <svg width="22" height="36" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 4 20 20 6 36"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="carousel-dots" id="hero-dots" role="tablist" aria-label="Featured Slides"></div>
+        </section>
+
+        <!-- Section 2: Special Offers -->
+        <section class="store-section" id="specials-section" aria-label="Special Offers">
+          <div class="section-header">
+            <h2 class="section-title">SPECIAL OFFERS</h2>
+            <button type="button" class="section-more-btn" id="browse-specials-btn">BROWSE MORE</button>
+          </div>
+
+          <div class="specials-grid" id="specials-grid">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </section>
+
+        <!-- Section 3: Browse by Category -->
+        <section class="store-section" id="categories-section" aria-label="Browse by Category">
+          <div class="section-header">
+            <h2 class="section-title">BROWSE BY CATEGORY</h2>
+          </div>
+
+          <div class="category-tiles" id="category-tiles">
+            <button type="button" class="category-tile tile-action" data-filter-genre="Action">
+              <span class="category-tile-label">ACTION</span>
+            </button>
+            <button type="button" class="category-tile tile-rpg" data-filter-genre="RPG">
+              <span class="category-tile-label">ROLE-PLAYING</span>
+            </button>
+            <button type="button" class="category-tile tile-scifi" data-filter-genre="Sci-Fi">
+              <span class="category-tile-label">SCI-FI &amp; CYBERPUNK</span>
+            </button>
+            <button type="button" class="category-tile tile-indie" data-filter-genre="Indie">
+              <span class="category-tile-label">INDIE &amp; CO-OP</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 4: Tabbed Game Catalog + Sticky Hover Preview Panel -->
+        <section class="store-section catalog-section" id="catalog-section" aria-label="Game Catalog">
+          <div class="catalog-tabs-bar">
+            <div class="catalog-tabs" role="tablist">
+              <button type="button" class="catalog-tab active" data-tab="trending" role="tab" aria-selected="true">New &amp; Trending</button>
+              <button type="button" class="catalog-tab" data-tab="topSeller" role="tab" aria-selected="false">Top Sellers</button>
+              <button type="button" class="catalog-tab" data-tab="upcoming" role="tab" aria-selected="false">Popular Upcoming</button>
+              <button type="button" class="catalog-tab" data-tab="special" role="tab" aria-selected="false">Specials</button>
+            </div>
+
+            <div class="active-filter-pill" id="active-filter-pill" hidden>
+              <span>Filter: <strong id="active-filter-label">All</strong></span>
+              <button type="button" class="clear-filter-btn" id="clear-filter-btn" aria-label="Clear filter">&times;</button>
+            </div>
+          </div>
+
+          <div class="catalog-body">
+            <div class="catalog-list" id="catalog-list">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <aside class="catalog-preview-panel" id="catalog-preview-panel" aria-live="polite">
+              <!-- Populated dynamically on row hover -->
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="store-footer">
+    <div class="store-footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-mark">STEAM</span>
+        <span class="footer-note">UI Concept Demo built with HTML, CSS &amp; Vanilla JavaScript. All game titles and artwork are fictional placeholders.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top</a>
+        <span>|</span>
+        <a href="#specials-section">Specials</a>
+        <span>|</span>
+        <a href="#catalog-section">Catalog</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Game Detail Modal -->
+  <div class="modal-backdrop" id="game-modal-backdrop" hidden>
+    <div class="game-modal" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-game-title">
+      <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      <div class="game-modal-content" id="game-modal-content">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-drawer-backdrop" hidden>
+    <aside class="side-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="drawer-header">
+        <h2>Your Shopping Cart</h2>
+        <button type="button" class="drawer-close-btn" id="cart-close-btn" aria-label="Close Cart">&times;</button>
+      </div>
+      <div class="drawer-body" id="cart-items-container"></div>
+      <div class="drawer-footer" id="cart-drawer-footer">
+        <div class="cart-summary-row savings-row" id="cart-savings-row" hidden>
+          <span>Total Savings</span>
+          <span class="savings-amount" id="cart-savings-amount">-฿0</span>
+        </div>
+        <div class="cart-summary-row total-row">
+          <span>Estimated Total</span>
+          <span class="total-amount" id="cart-total-amount">฿0</span>
+        </div>
+        <p class="cart-tax-note">Sales tax will be calculated during checkout where applicable.</p>
+        <div class="drawer-actions">
+          <button type="button" class="btn-steam-green btn-full" id="checkout-btn">Purchase for myself</button>
+          <button type="button" class="btn-steam-subtle btn-full" id="clear-cart-btn">Remove all items</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="drawer-backdrop" id="wishlist-drawer-backdrop" hidden>
+    <aside class="side-drawer" id="wishlist-drawer" role="dialog" aria-modal="true" aria-label="Wishlist">
+      <div class="drawer-header">
+        <h2>Your Wishlist</h2>
+        <button type="button" class="drawer-close-btn" id="wishlist-close-btn" aria-label="Close Wishlist">&times;</button>
+      </div>
+      <div class="drawer-body" id="wishlist-items-container"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
