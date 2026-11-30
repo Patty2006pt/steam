@@ -811,11 +811,11 @@
     syncBadges();
     renderCartDrawer();
     closeCartDrawer();
-    showToast(`Purchase complete! ${items.length} game(s) added to your Steam Library.`, true);
+    showToast(`Purchase complete! ${items.length} game(s) added to your Comsue Gaming Library.`, true);
   });
 
   document.getElementById('install-steam-btn').addEventListener('click', () => {
-    showToast('Steam Client installer demo — ready to play!');
+    showToast('Comsue Gaming Client installer demo — ready to play!');
   });
 
   // Escape key closes modals & drawers

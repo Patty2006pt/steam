@@ -116,10 +116,11 @@ img {
 }
 
 .steam-logo-text {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.04em;
   color: #dcdedf;
+  white-space: nowrap;
 }
 
 .global-nav {
