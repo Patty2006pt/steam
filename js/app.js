@@ -59,7 +59,22 @@
   const wishlistCloseBtn = document.getElementById('wishlist-close-btn');
 
   const userWalletEl = document.getElementById('user-wallet');
+  const userNameEl = document.getElementById('user-name');
+  const userAvatarEl = document.getElementById('user-avatar');
+  const logoutBtn = document.getElementById('logout-btn');
   const toastContainer = document.getElementById('toast-container');
+
+  // Populate logged-in user info & bind Sign Out
+  const currentUser = window.ComsueAuth ? window.ComsueAuth.getUser() : null;
+  if (currentUser) {
+    if (userNameEl) userNameEl.textContent = currentUser.username;
+    if (userAvatarEl) userAvatarEl.textContent = currentUser.username.charAt(0).toUpperCase();
+  }
+  if (logoutBtn && window.ComsueAuth) {
+    logoutBtn.addEventListener('click', () => {
+      window.ComsueAuth.logout();
+    });
+  }
 
   // ========================================================================
   // Utilities

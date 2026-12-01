@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Comsue Gaming</title>
+  <script src="js/auth.js"></script>
+  <script>
+    window.ComsueAuth.redirectIfAuthenticated();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-body">
+  <!-- Minimal Global Header -->
+  <header class="global-header">
+    <div class="global-header-inner">
+      <div class="header-left">
+        <a href="login.html" class="steam-logo" aria-label="Comsue Gaming">
+          <svg class="steam-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#c7d5e0" />
+            <circle cx="32" cy="32" r="27" fill="#171a21" />
+            <path d="M4.5 38.2L20.5 44.8C22.2 48.2 25.7 50.5 29.8 50.5C35.5 50.5 40.1 45.9 40.1 40.2C40.1 39.7 40.1 39.2 40 38.7L49.9 31.6C54.9 31.4 58.9 27.3 58.9 22.2C58.9 17 54.7 12.8 49.5 12.8C44.3 12.8 40.1 17 40.1 22.2V22.4L33.1 32.5C32 32.2 30.9 32 29.8 32C27.2 32 24.8 33.1 23.1 34.8L5.2 27.4C4.7 28.9 4.5 30.4 4.5 32C4.5 34.2 4.9 36.3 5.5 38.2H4.5Z" fill="#c7d5e0" />
+            <circle cx="49.5" cy="22.2" r="5.4" fill="#171a21" />
+            <circle cx="49.5" cy="22.2" r="3.4" fill="#c7d5e0" />
+            <circle cx="29.8" cy="40.2" r="6.2" fill="#171a21" />
+            <circle cx="29.8" cy="40.2" r="4" fill="#c7d5e0" />
+          </svg>
+          <span class="steam-logo-text">Comsue Gaming</span>
+        </a>
+      </div>
+      <div class="header-right">
+        <a href="login.html" class="btn-steam-outline">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Register Main Stage -->
+  <main class="login-stage">
+    <div class="login-container register-container">
+      <h1 class="login-heading">CREATE YOUR ACCOUNT</h1>
+
+      <div class="login-card register-card">
+        <form class="login-form" id="register-form" novalidate>
+          <div class="form-field">
+            <label for="reg-username" class="form-label accent">ACCOUNT NAME</label>
+            <input
+              type="text"
+              id="reg-username"
+              class="form-input"
+              placeholder="e.g. gamer_th (letters, numbers, _)"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="reg-email" class="form-label">EMAIL ADDRESS</label>
+            <input
+              type="email"
+              id="reg-email"
+              class="form-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="reg-password" class="form-label">CHOOSE PASSWORD</label>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="reg-password"
+                class="form-input"
+                placeholder="At least 4 characters"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" class="toggle-password-btn" id="toggle-reg-pass" aria-label="Show password">
+                Show
+              </button>
+            </div>
+            <div class="password-strength" id="password-strength" hidden>
+              <div class="strength-bar-track">
+                <div class="strength-bar-fill" id="strength-bar-fill"></div>
+              </div>
+              <span class="strength-label" id="strength-label">Weak</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-confirm" class="form-label">CONFIRM PASSWORD</label>
+            <input
+              type="password"
+              id="reg-confirm"
+              class="form-input"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <label class="remember-row">
+            <input type="checkbox" id="reg-agree" />
+            <span>I am 13 years of age or older and agree to the <strong>Comsue Gaming</strong> terms.</span>
+          </label>
+
+          <div class="login-error-msg" id="reg-error-msg" role="alert" hidden></div>
+          <div class="login-success-msg" id="reg-success-msg" role="status" hidden></div>
+
+          <button type="submit" class="btn-steam-login" id="reg-submit-btn">Create Account</button>
+        </form>
+      </div>
+
+      <div class="login-footer-cta">
+        <div class="cta-col">
+          <h3>Already have a Comsue Gaming account?</h3>
+          <p>Sign in to access your library, wishlist, and special deals.</p>
+          <a href="login.html" class="btn-steam-outline cta-action-link">Sign in to existing account</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const form = document.getElementById('register-form');
+      const usernameInput = document.getElementById('reg-username');
+      const emailInput = document.getElementById('reg-email');
+      const passwordInput = document.getElementById('reg-password');
+      const confirmInput = document.getElementById('reg-confirm');
+      const agreeCheckbox = document.getElementById('reg-agree');
+      const toggleBtn = document.getElementById('toggle-reg-pass');
+      const errorBox = document.getElementById('reg-error-msg');
+      const successBox = document.getElementById('reg-success-msg');
+
+      const strengthWrap = document.getElementById('password-strength');
+      const strengthFill = document.getElementById('strength-bar-fill');
+      const strengthLabel = document.getElementById('strength-label');
+
+      function showError(msg) {
+        successBox.hidden = true;
+        errorBox.textContent = msg;
+        errorBox.hidden = false;
+      }
+
+      function showSuccess(msg) {
+        errorBox.hidden = true;
+        successBox.textContent = msg;
+        successBox.hidden = false;
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isPass = passwordInput.type === 'password';
+        passwordInput.type = isPass ? 'text' : 'password';
+        confirmInput.type = isPass ? 'text' : 'password';
+        toggleBtn.textContent = isPass ? 'Hide' : 'Show';
+      });
+
+      passwordInput.addEventListener('input', () => {
+        const val = passwordInput.value;
+        if (!val) {
+          strengthWrap.hidden = true;
+          return;
+        }
+        strengthWrap.hidden = false;
+        let score = 0;
+        if (val.length >= 4) score++;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+
+        if (score <= 1) {
+          strengthFill.style.width = '33%';
+          strengthFill.style.background = '#e05252';
+          strengthLabel.textContent = 'Weak';
+        } else if (score === 2) {
+          strengthFill.style.width = '66%';
+          strengthFill.style.background = '#e0a952';
+          strengthLabel.textContent = 'Medium';
+        } else {
+          strengthFill.style.width = '100%';
+          strengthFill.style.background = '#75b022';
+          strengthLabel.textContent = 'Strong';
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorBox.hidden = true;
+
+        const username = usernameInput.value.trim();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const confirm = confirmInput.value;
+
+        if (password !== confirm) {
+          showError('Passwords do not match.');
+          confirmInput.focus();
+          return;
+        }
+
+        if (!agreeCheckbox.checked) {
+          showError('Please agree to the Comsue Gaming terms to continue.');
+          return;
+        }
+
+        const result = window.ComsueAuth.register({ username, email, password });
+        if (!result.ok) {
+          showError(result.error);
+          return;
+        }
+
+        window.ComsueAuth.login(result.user.username, true, result.user.email);
+        showSuccess(`Account "${result.user.username}" created! Redirecting to store...`);
+        setTimeout(() => {
+          window.location.replace('index.html');
+        }, 700);
+      });
+    })();
+  </script>
+</body>
+</html>

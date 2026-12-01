@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Comsue Gaming — Game Store</title>
+  <script src="js/auth.js"></script>
+  <script>
+    window.ComsueAuth.requireAuth();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -44,11 +48,12 @@
         </button>
 
         <div class="user-profile-pill" title="Comsue Gaming Wallet Balance">
-          <div class="user-avatar">N</div>
+          <div class="user-avatar" id="user-avatar">N</div>
           <div class="user-meta">
-            <span class="user-name">napat_dev</span>
+            <span class="user-name" id="user-name">napat_dev</span>
             <span class="user-wallet" id="user-wallet">฿2,450.00</span>
           </div>
+          <button type="button" class="logout-btn" id="logout-btn" title="Sign Out">Sign out</button>
         </div>
       </div>
     </div>

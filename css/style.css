@@ -1724,3 +1724,347 @@ img {
     height: 64px;
   }
 }
+
+/* ==========================================================================
+   Logout Button (Header) & Dedicated Login Page
+   ========================================================================== */
+.logout-btn {
+  margin-left: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(235, 87, 87, 0.2);
+  border-color: rgba(235, 87, 87, 0.45);
+  color: #ff9c9c;
+}
+
+.login-body {
+  background: radial-gradient(ellipse 80% 55% at 50% 10%, rgba(42, 71, 94, 0.7) 0%, #181a21 65%, #12141a 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-header-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  background: rgba(102, 192, 244, 0.12);
+  border: 1px solid rgba(102, 192, 244, 0.25);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.login-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px 64px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 700px;
+}
+
+.login-heading {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-white);
+  margin-bottom: 22px;
+  letter-spacing: 0.02em;
+}
+
+.login-card {
+  background: #181a21;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 210px;
+  gap: 32px;
+  align-items: start;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #afafaf;
+}
+
+.form-label.accent {
+  color: #1999ff;
+}
+
+.form-input {
+  width: 100%;
+  background: #32353c;
+  border: 1px solid #32353c;
+  border-radius: 2px;
+  color: var(--text-white);
+  font-size: 15px;
+  padding: 10px 12px;
+  outline: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.form-input:hover {
+  background: #393c44;
+}
+
+.form-input:focus {
+  border-color: #1999ff;
+  background: #393c44;
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap .form-input {
+  padding-right: 58px;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  padding: 4px 6px;
+}
+
+.toggle-password-btn:hover {
+  color: var(--text-white);
+}
+
+.remember-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #afafaf;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: #1999ff;
+  cursor: pointer;
+}
+
+.login-error-msg {
+  background: rgba(217, 74, 74, 0.16);
+  border: 1px solid rgba(217, 74, 74, 0.45);
+  color: #ff9c9c;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 2px;
+}
+
+.btn-steam-login {
+  width: 100%;
+  max-width: 270px;
+  align-self: center;
+  margin-top: 4px;
+  padding: 12px 24px;
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-white);
+  background: linear-gradient(90deg, #06bfff 0%, #2d73ff 100%);
+  box-shadow: 0 4px 14px rgba(6, 191, 255, 0.25);
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.btn-steam-login:hover {
+  filter: brightness(1.1);
+}
+
+.btn-steam-login:active {
+  transform: translateY(1px);
+}
+
+.login-demo-row {
+  text-align: center;
+}
+
+.login-link-btn {
+  font-size: 12px;
+  color: #afafaf;
+  text-decoration: underline;
+}
+
+.login-link-btn:hover {
+  color: var(--accent-blue);
+}
+
+.login-qr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.qr-card {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 8px;
+  width: 184px;
+  height: 184px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.qr-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.qr-caption {
+  font-size: 12px;
+  color: #afafaf;
+  line-height: 1.45;
+}
+
+.qr-demo-btn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  background: rgba(102, 192, 244, 0.14);
+  border: 1px solid rgba(102, 192, 244, 0.3);
+  padding: 6px 12px;
+  border-radius: 2px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.qr-demo-btn:hover {
+  background: rgba(102, 192, 244, 0.28);
+  color: var(--text-white);
+}
+
+.login-footer-cta {
+  margin-top: 24px;
+  text-align: center;
+  color: #8f98a0;
+  font-size: 13px;
+}
+
+.login-footer-cta h3 {
+  font-size: 15px;
+  color: var(--text-white);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 680px) {
+  .login-card {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+  }
+
+  .login-qr-col {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
+  }
+}
+
+/* ==========================================================================
+   Registration Page & Shared Auth CTA Styles
+   ========================================================================== */
+.register-container {
+  max-width: 520px;
+}
+
+.register-card {
+  grid-template-columns: 1fr;
+}
+
+.btn-steam-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-white);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn-steam-outline:hover {
+  border-color: var(--text-white);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cta-action-link {
+  margin-top: 12px;
+}
+
+.login-success-msg {
+  background: rgba(117, 176, 34, 0.18);
+  border: 1px solid rgba(190, 238, 17, 0.45);
+  color: #beee11;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 2px;
+}
+
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.strength-bar-track {
+  flex: 1;
+  height: 4px;
+  background: #2b2e35;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.strength-bar-fill {
+  height: 100%;
+  width: 0;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.strength-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 48px;
+  text-align: right;
+}
