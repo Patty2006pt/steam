@@ -1725,6 +1725,7 @@ img {
   }
 }
 
+<<<<<<< HEAD:css/style.css
 /* ==========================================================================
    Logout Button (Header) & Dedicated Login Page
    ========================================================================== */
@@ -2067,4 +2068,230 @@ img {
   color: var(--text-muted);
   min-width: 48px;
   text-align: right;
+=======
+/*login*/
+
+:root {
+    --bg-global-header: #171a21;
+    --bg-store-dark: #1b2838;
+    --bg-store-deep: #16202d;
+    --bg-store-card: #0f1922;
+    --bg-store-row: rgba(0, 0, 0, 0.25);
+    --bg-store-row-hover: #213447;
+
+    --text-primary: #c7d5e0;
+    --text-white: #ffffff;
+    --text-muted: #8f98a0;
+    --text-dim: #556772;
+
+    --accent-blue: #66c0f4;
+    --accent-blue-bright: #1a9fff;
+
+    --btn-green-start: #75b022;
+    --btn-green-end: #588a1b;
+    --btn-green-hover: #8ed629;
+
+    --shadow-heavy: 0 8px 24px rgba(0, 0, 0, 0.55);
+    --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.4);
+
+    --radius-sm: 2px;
+    --radius-md: 4px;
+
+    --font-sans: 'Inter', 'Noto Sans Thai', sans-serif;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    background: linear-gradient(
+        135deg,
+        var(--bg-store-dark),
+        var(--bg-store-deep)
+    );
+    color: var(--text-primary);
+}
+
+/* Login Layout */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+/* Login Card */
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background: var(--bg-store-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-heavy);
+    border: 1px solid rgba(102, 192, 244, 0.08);
+}
+
+/* Header */
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-header h1 {
+    color: var(--text-white);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Form */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    background: var(--bg-store-deep);
+    border: 1px solid var(--text-dim);
+    border-radius: var(--radius-sm);
+    outline: none;
+
+    color: var(--text-white);
+    font-family: var(--font-sans);
+    font-size: 14px;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: var(--text-dim);
+}
+
+.form-group input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 2px rgba(102, 192, 244, 0.12);
+}
+
+/* Forgot Password */
+.forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+}
+
+.forgot-password a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.forgot-password a:hover {
+    color: var(--accent-blue-bright);
+    text-decoration: underline;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+
+    background: linear-gradient(
+        to right,
+        var(--btn-green-start),
+        var(--btn-green-end)
+    );
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    color: var(--text-white);
+    font-size: 16px;
+    font-weight: 700;
+    font-family: var(--font-sans);
+
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-btn:hover {
+    background: var(--btn-green-hover);
+    transform: translateY(-1px);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 22px;
+    }
+
+    .login-header h1 {
+        font-size: 24px;
+    }
+}
+
+
+/* Register Footer */
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.register-footer {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(143, 152, 160, 0.15);
+    text-align: center;
+}
+
+.register-footer p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.register-footer a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+    transition: color 0.2s;
+}
+
+.register-footer a:hover {
+    color: var(--accent-blue-bright);
+    text-decoration: underline;
+>>>>>>> 9e44d2e (add login register feature):view/css/style.css
 }
